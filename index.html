@@ -1,0 +1,3018 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>Untuk Kamu ❤️</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:Arial,Helvetica,sans-serif;
+    background:#08070b;
+    color:white;
+}
+
+button{
+    border:0;
+    font-family:inherit;
+    cursor:pointer;
+}
+
+.phone{
+    position:relative;
+    width:100%;
+    max-width:430px;
+    height:100dvh;
+    margin:auto;
+    overflow:hidden;
+
+    background:
+        radial-gradient(circle at 10% 10%,#ff4f9130,transparent 30%),
+        radial-gradient(circle at 90% 90%,#8b5cf625,transparent 35%),
+        linear-gradient(160deg,#190b19,#07060a);
+}
+
+
+/* =========================
+   PIN
+========================= */
+
+.lock{
+    position:absolute;
+    inset:0;
+    z-index:1000;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    padding:20px;
+    text-align:center;
+
+    background:
+        radial-gradient(circle at center,#672747,#09070c 70%);
+
+    transition:1s;
+}
+
+.lock.hide{
+    opacity:0;
+    transform:scale(1.08);
+    pointer-events:none;
+}
+
+.lockHeart{
+    width:100px;
+    height:100px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+    background:#ffffff0b;
+    border:1px solid #ffffff18;
+
+    font-size:50px;
+
+    box-shadow:0 0 55px #ff4f9140;
+
+    animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.1)}
+}
+
+.lock h1{
+    margin-top:24px;
+    font-size:28px;
+}
+
+.lock p{
+    margin-top:8px;
+    color:#a998a9;
+    font-size:11px;
+    line-height:1.7;
+}
+
+.dots{
+    display:flex;
+    gap:10px;
+    margin-top:20px;
+}
+
+.dot{
+    width:11px;
+    height:11px;
+    border-radius:50%;
+    background:#ffffff18;
+}
+
+.dot.on{
+    background:#ff5c9b;
+    box-shadow:0 0 15px #ff5c9b;
+}
+
+.keypad{
+    width:260px;
+    margin-top:20px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+}
+
+.keypad button{
+    height:52px;
+    border-radius:15px;
+
+    background:#ffffff09;
+    border:1px solid #ffffff12;
+    color:white;
+
+    font-size:17px;
+}
+
+.keypad button:active{
+    transform:scale(.88);
+    background:#ff4f9125;
+}
+
+.pinHint{
+    color:#655766!important;
+    font-size:9px!important;
+}
+
+
+/* =========================
+   MAIN
+========================= */
+
+.main{
+    width:100%;
+    height:100%;
+    overflow-y:auto;
+
+    padding:25px 16px 100px;
+
+    scrollbar-width:none;
+}
+
+.main::-webkit-scrollbar{
+    display:none;
+}
+
+.top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.top small{
+    color:#978697;
+    font-size:10px;
+}
+
+.battery{
+    color:#aaa;
+    font-size:10px;
+}
+
+.welcome{
+    margin-top:13px;
+}
+
+.welcome h2{
+    font-size:26px;
+}
+
+.welcome p{
+    margin-top:6px;
+    color:#857485;
+    font-size:10px;
+}
+
+
+/* =========================
+   MUSIC
+========================= */
+
+.musicCard{
+    margin-top:20px;
+    padding:15px;
+
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(135deg,#ff4f9120,#8b5cf720);
+
+    border:1px solid #ffffff10;
+}
+
+.musicCircle{
+    width:48px;
+    height:48px;
+
+    flex-shrink:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:15px;
+
+    background:
+        linear-gradient(135deg,#ff4f91,#a855f7);
+
+    font-size:22px;
+
+    animation:spin 5s linear infinite;
+    animation-play-state:paused;
+}
+
+.musicCircle.playing{
+    animation-play-state:running;
+}
+
+@keyframes spin{
+    to{transform:rotate(360deg)}
+}
+
+.musicInfo{
+    flex:1;
+    min-width:0;
+}
+
+.musicInfo h4{
+    font-size:11px;
+}
+
+.musicInfo p{
+    margin-top:4px;
+    color:#8d7c8d;
+    font-size:9px;
+}
+
+.musicButton{
+    width:38px;
+    height:38px;
+    flex-shrink:0;
+
+    border-radius:50%;
+    background:#ffffff12;
+    color:white;
+}
+
+
+/* =========================
+   APPS
+========================= */
+
+.apps{
+    margin-top:28px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px 10px;
+}
+
+.app{
+    text-align:center;
+    user-select:none;
+}
+
+.appIcon{
+    width:64px;
+    height:64px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:20px;
+
+    background:
+        linear-gradient(145deg,#ffffff13,#ffffff04);
+
+    border:1px solid #ffffff10;
+
+    font-size:28px;
+
+    box-shadow:0 12px 25px #0007;
+
+    transition:.2s;
+}
+
+.app:active .appIcon{
+    transform:scale(.82) rotate(-5deg);
+}
+
+.app span{
+    display:block;
+    margin-top:7px;
+
+    color:#b3a4b3;
+    font-size:9px;
+}
+
+
+/* =========================
+   STATUS
+========================= */
+
+.statusCard{
+    margin-top:28px;
+    padding:20px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(135deg,#ff4f9114,#a855f714);
+
+    border:1px solid #ffffff10;
+}
+
+.statusCard small{
+    color:#8e7c8e;
+    font-size:9px;
+}
+
+.statusNumber{
+    margin-top:8px;
+    font-size:28px;
+}
+
+.statusCard p{
+    margin-top:4px;
+    color:#847384;
+    font-size:9px;
+}
+
+
+/* =========================
+   PAGE
+========================= */
+
+.page{
+    position:absolute;
+    inset:0;
+    z-index:200;
+
+    display:none;
+
+    overflow-y:auto;
+
+    padding:25px 16px 100px;
+
+    scrollbar-width:none;
+
+    background:
+        radial-gradient(circle at 20% 0%,#ff4f9118,transparent 30%),
+        linear-gradient(160deg,#180b18,#08070c);
+}
+
+.page::-webkit-scrollbar{
+    display:none;
+}
+
+.page.show{
+    display:block;
+}
+
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.back{
+    width:41px;
+    height:41px;
+
+    border-radius:14px;
+
+    background:#ffffff09;
+    border:1px solid #ffffff10;
+
+    color:white;
+    font-size:20px;
+}
+
+.header h2{
+    font-size:19px;
+}
+
+.header p{
+    margin-top:4px;
+    color:#776a78;
+    font-size:9px;
+}
+
+
+/* =========================
+   CHAT
+========================= */
+
+.chat{
+    margin-top:25px;
+
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.message{
+    max-width:83%;
+
+    padding:13px;
+
+    border-radius:17px;
+
+    background:#ffffff08;
+
+    color:#c8bdc8;
+
+    font-size:11px;
+    line-height:1.6;
+}
+
+.message.me{
+    align-self:flex-end;
+
+    background:
+        linear-gradient(135deg,#ff4f9130,#a855f730);
+
+    color:white;
+}
+
+
+/* =========================
+   GALLERY
+========================= */
+
+.galleryIntro{
+    margin-top:20px;
+    padding:16px;
+
+    border-radius:20px;
+
+    background:#ffffff08;
+    border:1px solid #ffffff0d;
+
+    text-align:center;
+}
+
+.galleryIntro .big{
+    font-size:34px;
+}
+
+.galleryIntro h3{
+    margin-top:8px;
+    font-size:13px;
+}
+
+.galleryIntro p{
+    margin-top:6px;
+    color:#817281;
+    font-size:9px;
+    line-height:1.7;
+}
+
+.gallery{
+    margin-top:25px;
+
+    display:flex;
+    flex-direction:column;
+    gap:28px;
+
+    padding-bottom:40px;
+}
+
+.photo{
+    position:relative;
+
+    width:100%;
+    aspect-ratio:4/5;
+
+    overflow:hidden;
+
+    border-radius:25px;
+
+    background:#171018;
+
+    border:1px solid #ffffff14;
+
+    box-shadow:0 15px 35px #0008;
+
+    transform:rotate(-1deg);
+
+    transition:.3s;
+}
+
+.photo:nth-child(even){
+    transform:rotate(1deg);
+}
+
+.photo:active{
+    transform:scale(.97) rotate(0deg);
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+
+    display:block;
+
+    object-fit:cover;
+
+    transition:.5s;
+}
+
+.photo::before{
+    content:"";
+
+    position:absolute;
+
+    width:90px;
+    height:90px;
+
+    top:-40px;
+    left:-40px;
+
+    border-radius:50%;
+
+    background:#ff5c9b22;
+
+    z-index:2;
+}
+
+.photo::after{
+    content:"❤️";
+
+    position:absolute;
+
+    right:15px;
+    top:13px;
+
+    font-size:21px;
+
+    z-index:3;
+
+    filter:drop-shadow(0 3px 5px #000);
+}
+
+.photo.locked img{
+    filter:blur(18px);
+    transform:scale(1.12);
+}
+
+.photoLock{
+    position:absolute;
+    inset:0;
+
+    z-index:10;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+
+    background:#0008;
+
+    font-size:36px;
+}
+
+.photoLock small{
+    margin-top:9px;
+
+    padding:6px 12px;
+
+    border-radius:30px;
+
+    background:#0008;
+
+    color:white;
+
+    font-size:9px;
+}
+
+.photoNumber{
+    position:absolute;
+
+    left:14px;
+    top:14px;
+
+    z-index:6;
+
+    padding:7px 11px;
+
+    border-radius:30px;
+
+    background:#0008;
+
+    backdrop-filter:blur(8px);
+
+    font-size:9px;
+}
+
+.photoTitle{
+    position:absolute;
+
+    left:14px;
+    right:14px;
+    bottom:13px;
+
+    z-index:5;
+
+    padding:35px 13px 12px;
+
+    border-radius:16px;
+
+    background:
+        linear-gradient(transparent,#000d);
+
+    color:white;
+
+    font-size:12px;
+    font-weight:bold;
+}
+
+.galleryInfo{
+    margin-top:5px;
+
+    padding:18px;
+
+    border-radius:20px;
+
+    text-align:center;
+
+    background:#ffffff08;
+    border:1px solid #ffffff0d;
+
+    color:#807180;
+
+    font-size:9px;
+    line-height:1.7;
+}
+
+
+/* =========================
+   QUIZ
+========================= */
+
+.quizBox{
+    margin-top:25px;
+    padding:22px;
+
+    border-radius:22px;
+
+    text-align:center;
+
+    background:#ffffff08;
+    border:1px solid #ffffff10;
+}
+
+.quizEmoji{
+    font-size:52px;
+}
+
+.quizBox h3{
+    margin-top:15px;
+    font-size:15px;
+    line-height:1.6;
+}
+
+.answers{
+    margin-top:18px;
+
+    display:flex;
+    flex-direction:column;
+    gap:9px;
+}
+
+.answers button{
+    padding:14px;
+
+    border-radius:14px;
+
+    text-align:left;
+
+    background:#ffffff08;
+    border:1px solid #ffffff10;
+
+    color:white;
+}
+
+.answers button:active{
+    transform:scale(.97);
+}
+
+
+/* =========================
+   GAME
+========================= */
+
+.gameArea{
+    position:relative;
+
+    height:420px;
+
+    margin-top:20px;
+
+    overflow:hidden;
+
+    border-radius:23px;
+
+    background:
+        radial-gradient(circle at center,#592646,#0c0810);
+
+    border:1px solid #ffffff10;
+}
+
+.gameInfo{
+    position:absolute;
+
+    z-index:5;
+
+    top:13px;
+    left:14px;
+    right:14px;
+
+    display:flex;
+    justify-content:space-between;
+
+    font-size:10px;
+}
+
+.startGame{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.startGame button{
+    padding:14px 24px;
+
+    border-radius:15px;
+
+    color:white;
+
+    background:
+        linear-gradient(135deg,#ff4f91,#a855f7);
+}
+
+.gameHeart{
+    position:absolute;
+
+    z-index:4;
+
+    font-size:30px;
+
+    user-select:none;
+
+    animation:heartAppear .2s ease;
+}
+
+@keyframes heartAppear{
+    from{transform:scale(0)}
+    to{transform:scale(1)}
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter{
+    margin-top:25px;
+    padding:22px;
+
+    border-radius:22px;
+
+    background:
+        linear-gradient(145deg,#28201f,#151012);
+
+    border:1px solid #ffffff10;
+}
+
+.letter small{
+    color:#918091;
+}
+
+.letter h3{
+    margin-top:15px;
+}
+
+.letter p{
+    margin-top:15px;
+
+    color:#cbbfca;
+
+    font-size:11px;
+    line-height:2;
+}
+
+
+/* =========================
+   MUSIC PAGE
+========================= */
+
+.musicPage{
+    margin-top:25px;
+
+    padding:25px 20px;
+
+    text-align:center;
+
+    border-radius:23px;
+
+    background:#ffffff08;
+
+    border:1px solid #ffffff10;
+}
+
+.album{
+    width:175px;
+    height:175px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:28px;
+
+    background:
+        radial-gradient(circle,#ff7dab,#9d4edd);
+
+    box-shadow:0 20px 50px #0008;
+
+    font-size:70px;
+}
+
+.musicPage h3{
+    margin-top:18px;
+}
+
+.musicPage p{
+    margin-top:5px;
+
+    color:#817482;
+    font-size:10px;
+}
+
+.bigPlay{
+    width:58px;
+    height:58px;
+
+    margin-top:20px;
+
+    border-radius:50%;
+
+    background:#ffffff12;
+    color:white;
+
+    font-size:20px;
+}
+
+
+/* =========================
+   GIFT
+========================= */
+
+.giftBox{
+    margin-top:25px;
+
+    padding:25px 18px;
+
+    border-radius:23px;
+
+    text-align:center;
+
+    background:
+        radial-gradient(circle,#652b50,#15101a);
+
+    border:1px solid #ff4f9125;
+}
+
+.giftEmoji{
+    font-size:75px;
+
+    animation:floatGift 2s ease-in-out infinite;
+}
+
+@keyframes floatGift{
+    0%,100%{
+        transform:translateY(0) rotate(-3deg);
+    }
+
+    50%{
+        transform:translateY(-10px) rotate(3deg);
+    }
+}
+
+.giftBox h2{
+    margin-top:15px;
+}
+
+.giftBox p{
+    margin-top:10px;
+
+    color:#b8aab7;
+
+    font-size:11px;
+    line-height:1.8;
+}
+
+.giftButtons{
+    margin-top:20px;
+
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+
+    gap:8px;
+}
+
+.giftButtons button{
+    height:70px;
+
+    border-radius:17px;
+
+    background:#ffffff09;
+    border:1px solid #ffffff10;
+
+    color:white;
+
+    font-size:30px;
+}
+
+.giftButtons button:active{
+    transform:scale(.9);
+}
+
+.giftResult{
+    margin-top:20px;
+
+    min-height:45px;
+
+    color:#ffb2ce;
+
+    font-size:12px;
+    line-height:1.6;
+}
+
+
+/* =========================
+   FORTUNE 3D
+========================= */
+
+.cards{
+    margin-top:25px;
+
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+
+    gap:12px;
+}
+
+.card{
+    height:160px;
+    perspective:700px;
+}
+
+.cardInner{
+    width:100%;
+    height:100%;
+
+    position:relative;
+
+    transition:.7s;
+
+    transform-style:preserve-3d;
+}
+
+.card.open .cardInner{
+    transform:rotateY(180deg);
+}
+
+.cardFront,
+.cardBack{
+    position:absolute;
+    inset:0;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-align:center;
+
+    padding:15px;
+
+    border-radius:22px;
+
+    backface-visibility:hidden;
+
+    border:1px solid #ffffff12;
+}
+
+.cardFront{
+    background:
+        linear-gradient(145deg,#30203a,#17101c);
+
+    font-size:42px;
+}
+
+.cardBack{
+    transform:rotateY(180deg);
+
+    background:
+        linear-gradient(145deg,#6b2a50,#2c1535);
+
+    color:white;
+
+    font-size:11px;
+    line-height:1.7;
+}
+
+.fortuneInfo{
+    margin-top:20px;
+
+    padding:17px;
+
+    border-radius:18px;
+
+    background:#ffffff08;
+
+    color:#948594;
+
+    text-align:center;
+
+    font-size:10px;
+}
+
+
+/* =========================
+   SURPRISE BARU
+========================= */
+
+.surpriseBox{
+    margin-top:25px;
+
+    padding:28px 20px;
+
+    text-align:center;
+
+    border-radius:24px;
+
+    background:
+        radial-gradient(circle,#692a4f,#0e0910);
+
+    border:1px solid #ffffff10;
+}
+
+.surpriseIcon{
+    width:100px;
+    height:100px;
+
+    margin:auto;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:50%;
+
+    background:#ffffff09;
+
+    border:1px solid #ffffff12;
+
+    font-size:50px;
+
+    animation:pulse 1.5s infinite;
+}
+
+.surpriseBox h2{
+    margin-top:18px;
+}
+
+.surpriseBox p{
+    margin-top:10px;
+
+    color:#bbaeb9;
+
+    font-size:11px;
+    line-height:1.8;
+}
+
+.surpriseButton{
+    width:100%;
+
+    margin-top:20px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    color:white;
+
+    background:
+        linear-gradient(135deg,#ff4f91,#a855f7);
+}
+
+.surpriseChoices{
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:8px;
+
+    margin-top:20px;
+}
+
+.surpriseChoices button{
+    min-height:65px;
+
+    border-radius:17px;
+
+    background:#ffffff09;
+
+    border:1px solid #ffffff10;
+
+    color:white;
+
+    font-size:24px;
+}
+
+.surpriseChoices button:active{
+    transform:scale(.9);
+}
+
+.surpriseResult{
+    min-height:50px;
+
+    margin-top:20px;
+
+    color:#ffb2ce;
+
+    font-size:11px;
+
+    line-height:1.8;
+}
+
+
+/* =========================
+   FINAL
+========================= */
+
+.final{
+    position:absolute;
+    inset:0;
+
+    z-index:1500;
+
+    display:none;
+
+    align-items:center;
+    justify-content:center;
+
+    padding:25px;
+
+    text-align:center;
+
+    background:
+        radial-gradient(circle,#762e56,#09070c 70%);
+}
+
+.final.show{
+    display:flex;
+}
+
+.finalHeart{
+    font-size:85px;
+
+    animation:pulse 1.2s infinite;
+}
+
+.final h1{
+    margin-top:20px;
+    font-size:28px;
+}
+
+.final p{
+    margin-top:15px;
+
+    color:#d0c1ce;
+
+    font-size:11px;
+    line-height:2;
+}
+
+.final button{
+    width:100%;
+
+    margin-top:22px;
+
+    padding:14px;
+
+    border-radius:14px;
+
+    color:white;
+
+    background:
+        linear-gradient(135deg,#ff4f91,#a855f7);
+}
+
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:absolute;
+
+    z-index:3000;
+
+    left:50%;
+    bottom:75px;
+
+    transform:translate(-50%,20px);
+
+    opacity:0;
+
+    padding:11px 17px;
+
+    border-radius:50px;
+
+    background:#241624;
+
+    border:1px solid #ffffff15;
+
+    font-size:10px;
+
+    white-space:nowrap;
+
+    transition:.3s;
+}
+
+.toast.show{
+    opacity:1;
+
+    transform:translate(-50%,0);
+}
+
+
+/* =========================
+   FLOAT HEART
+========================= */
+
+.floatHeart{
+    position:absolute;
+
+    z-index:1800;
+
+    bottom:-40px;
+
+    pointer-events:none;
+
+    animation:floatUp 3s linear forwards;
+}
+
+@keyframes floatUp{
+    0%{
+        opacity:0;
+        transform:translateY(0) scale(.5);
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    100%{
+        opacity:0;
+        transform:
+            translateY(-105vh)
+            rotate(30deg)
+            scale(1.2);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:360px){
+
+    .lock h1{
+        font-size:25px;
+    }
+
+    .keypad{
+        width:235px;
+    }
+
+    .appIcon{
+        width:58px;
+        height:58px;
+        font-size:25px;
+    }
+
+    .photo{
+        aspect-ratio:3/4;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+
+<!-- =====================================================
+     AUDIO
+===================================================== -->
+
+<audio id="lagu" loop preload="auto">
+    <source src="audio/ssstik.io_1787505506108.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- =====================================================
+     PIN
+===================================================== -->
+
+<div class="lock" id="lock">
+
+    <div class="lockHeart">
+        ❤️
+    </div>
+
+    <h1>
+        Hai Kamu 🥰
+    </h1>
+
+    <p>
+        Ada sesuatu yang abangg buat khusus untuk adekk.
+        <br>
+        Masukkan PIN untuk masuk.
+    </p>
+
+    <div class="dots">
+
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+        <div class="dot"></div>
+
+    </div>
+
+    <div class="keypad">
+
+        <button onclick="enterPin(1)">1</button>
+        <button onclick="enterPin(2)">2</button>
+        <button onclick="enterPin(3)">3</button>
+
+        <button onclick="enterPin(4)">4</button>
+        <button onclick="enterPin(5)">5</button>
+        <button onclick="enterPin(6)">6</button>
+
+        <button onclick="enterPin(7)">7</button>
+        <button onclick="enterPin(8)">8</button>
+        <button onclick="enterPin(9)">9</button>
+
+        <button onclick="deletePin()">⌫</button>
+        <button onclick="enterPin(0)">0</button>
+        <button onclick="checkPin()">✓</button>
+
+    </div>
+
+    <p class="pinHint">
+        PIN: 2408
+    </p>
+
+</div>
+
+
+<!-- =====================================================
+     HOME
+===================================================== -->
+
+<div class="main">
+
+    <div class="top">
+
+        <small id="clock">
+            00:00
+        </small>
+
+        <div class="battery">
+            📶 &nbsp; 🔋 100%
+        </div>
+
+    </div>
+
+
+    <div class="welcome">
+
+        <h2>
+            Selamat datang ❤️
+        </h2>
+
+        <p>
+            Aplikasi kecil ini dibuat khusus untuk dedeeee.
+        </p>
+
+    </div>
+
+
+    <!-- MUSIC -->
+
+    <div class="musicCard">
+
+        <div class="musicCircle" id="musicCircle">
+            🎵
+        </div>
+
+        <div class="musicInfo">
+
+            <h4>
+                Lagu Untuk Sayanggg
+            </h4>
+
+            <p>
+                Lagu yang menemani cerita kita ❤️
+            </p>
+
+        </div>
+
+        <button
+            class="musicButton"
+            id="musicButton"
+            onclick="toggleMusic()">
+
+            ▶
+
+        </button>
+
+    </div>
+
+
+    <!-- APPS -->
+
+    <div class="apps">
+
+        <div class="app" onclick="openPage('chat')">
+            <div class="appIcon">💬</div>
+            <span>Chat</span>
+        </div>
+
+        <div class="app" onclick="openPage('gallery')">
+            <div class="appIcon">📸</div>
+            <span>Foto</span>
+        </div>
+
+        <div class="app" onclick="openPage('musicPage')">
+            <div class="appIcon">🎵</div>
+            <span>Musik</span>
+        </div>
+
+        <div class="app" onclick="openPage('game')">
+            <div class="appIcon">🎮</div>
+            <span>Game</span>
+        </div>
+
+        <div class="app" onclick="openPage('letter')">
+            <div class="appIcon">💌</div>
+            <span>Surat</span>
+        </div>
+
+        <div class="app" onclick="openPage('quiz')">
+            <div class="appIcon">🧠</div>
+            <span>Tebak</span>
+        </div>
+
+        <div class="app" onclick="openPage('gift')">
+            <div class="appIcon">🎁</div>
+            <span>Hadiah</span>
+        </div>
+
+        <div class="app" onclick="openPage('fortune')">
+            <div class="appIcon">🔮</div>
+            <span>Ramalan</span>
+        </div>
+
+        <div class="app" onclick="openPage('surprise')">
+            <div class="appIcon">✨</div>
+            <span>Pesan</span>
+        </div>
+
+    </div>
+
+
+    <div class="statusCard">
+
+        <small>
+            LOVE STATUS
+        </small>
+
+        <div class="statusNumber">
+            ∞
+        </div>
+
+        <p>
+            Rasa sayang hari ini:
+            tidak terhingga ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     CHAT
+===================================================== -->
+
+<div class="page" id="chat">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Chat 💬
+            </h2>
+
+            <p>
+                abanggg sayanggg
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="chat">
+
+        <div class="message">
+            halooo dedeeee...
+        </div>
+
+        <div class="message me">
+            abangg buatinn inii untukk dedeee hehehhe, baguss ndaa?? ❤️
+        </div>
+
+        <div class="message">
+            abangg mauu bilanggg makasiii yaaa udaaa samaaa abangg terusss, udaa mauu nuruninn egoonyaa. sehattt teruss yaa sayangggg ❤️
+        </div>
+
+        <div class="message me">
+            cemangattt teyusss yaaa dedeee. 🥰
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GALLERY
+===================================================== -->
+
+<div class="page" id="gallery">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Kenangan Kita 📸
+            </h2>
+
+            <p>
+                Lima foto kecil
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="galleryIntro">
+
+        <div class="big">
+            📸
+        </div>
+
+        <h3>
+            Album Kenangan
+        </h3>
+
+        <p>
+            Geser ke bawah untuk melihat semua foto.
+            <br>
+            Buka satu per satu ❤️
+        </p>
+
+    </div>
+
+
+    <div class="gallery">
+
+
+        <div class="photo">
+
+            <img
+                src="fotoo/4.jpg    "
+                alt="Kenangan 1"
+                onerror="this.style.display='none'">
+
+            <div class="photoNumber">
+                01
+            </div>
+
+            <div class="photoTitle">
+                Kenangan Pertama ❤️
+            </div>
+
+        </div>
+
+
+        <div class="photo locked" id="foto2">
+
+            <img
+                src="fotoo/1.jpg"
+                alt="Kenangan 2"
+                onerror="this.style.display='none'">
+
+            <div class="photoLock">
+
+                🔒
+
+                <small>
+                    Selesaikan game
+                </small>
+
+            </div>
+
+            <div class="photoNumber">
+                02
+            </div>
+
+            <div class="photoTitle">
+                Sebuah Kenangan
+            </div>
+
+        </div>
+
+
+        <div class="photo locked" id="foto3">
+
+            <img
+                src="fotoo/2.jpg"
+                alt="Kenangan 3"
+                onerror="this.style.display='none'">
+
+            <div class="photoLock">
+
+                🔒
+
+                <small>
+                    Jawab tebak-tebakan
+                </small>
+
+            </div>
+
+            <div class="photoNumber">
+                03
+            </div>
+
+            <div class="photoTitle">
+                Momen Yang Tidak Terlupakan
+            </div>
+
+        </div>
+
+
+        <div class="photo locked" id="foto4">
+
+            <img
+                src="fotoo/3.jpg"
+                alt="Kenangan 4"
+                onerror="this.style.display='none'">
+
+            <div class="photoLock">
+
+                🔒
+
+                <small>
+                    Temukan hadiah
+                </small>
+
+            </div>
+
+            <div class="photoNumber">
+                04
+            </div>
+
+            <div class="photoTitle">
+                Foto Rahasia ❤️
+            </div>
+
+        </div>
+
+
+        <div class="photo locked" id="foto5">
+
+            <img
+                src="fotoo/5.jpg"
+                alt="Kenangan 5"
+                onerror="this.style.display='none'">
+
+            <div class="photoLock">
+
+                🔒
+
+                <small>
+                    Buka pesan terakhir
+                </small>
+
+            </div>
+
+            <div class="photoNumber">
+                05
+            </div>
+
+            <div class="photoTitle">
+                Last Memory ✨
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="galleryInfo">
+
+        ✨ Ada 5 kenangan di sini.
+
+        <br>
+
+        Selesaikan beberapa kejutan
+        untuk membuka semuanya ❤️
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     MUSIC PAGE
+===================================================== -->
+
+<div class="page" id="musicPage">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Musik 🎵
+            </h2>
+
+            <p>
+                Lagu khusus untuk sayanggg
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="musicPage">
+
+        <div class="album">
+            ❤️
+        </div>
+
+        <h3>
+            Our Little Song
+        </h3>
+
+        <p>
+            Lagu yang menemani cerita kita
+        </p>
+
+        <button
+            class="bigPlay"
+            id="bigPlay"
+            onclick="toggleMusic()">
+
+            ▶
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     GAME
+===================================================== -->
+
+<div class="page" id="game">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Love Catch 🎮
+            </h2>
+
+            <p>
+                Tangkap minimal 10 hati
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="gameArea" id="gameArea">
+
+        <div class="gameInfo">
+
+            <span>
+                ❤️
+                <b id="score">0</b>
+            </span>
+
+            <span>
+                ⏱
+                <b id="time">20</b>
+            </span>
+
+        </div>
+
+
+        <div class="startGame" id="startGame">
+
+            <button onclick="startGame()">
+                ❤️ MULAI GAME
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     SURAT
+===================================================== -->
+
+<div class="page" id="letter">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Surat Untukmu 💌
+            </h2>
+
+            <p>
+                abanggg sayangggg ❤️
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="letter">
+
+        <small>
+            untukk adeekk ❤️
+        </small>
+
+        <h3>
+            halooo ...
+        </h3>
+
+        <p>
+            adeee jangann ovt kaloo abangg dekatt cewee atauu selingkuhhh, abangg ndaa akann kayaa gituuu.
+        </p>
+
+        <p>
+            biarr dedee jugaa ndaa stresss mikirinn ovtt ituuuu.
+        </p>
+
+        <p>
+            oiaa makasii jugaa udaa sabarr teruss samaa abangg mauu bertahannn.
+        </p>
+
+        <p>
+            Semogaa kitaaa sampeee selamaa nyaa yaa sayaangg ❤️
+        </p>
+
+        <p>
+            abanggg sayanggg dedeee. ❤️
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     QUIZ
+===================================================== -->
+
+<div class="page" id="quiz">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Tebak-Tebakan 🧠
+            </h2>
+
+            <p>
+                Coba jawab 😆
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="quizBox">
+
+        <div class="quizEmoji">
+            ❤️
+        </div>
+
+        <h3>
+            siapaa yangg palingg dedee sayangggg?
+        </h3>
+
+        <div class="answers">
+
+            <button onclick="wrongAnswer()">
+                🐱 Kucing
+            </button>
+
+            <button onclick="wrongAnswer()">
+                👻 Hantu
+            </button>
+
+            <button onclick="rightAnswer()">
+                ❤️ Aku
+            </button>
+
+            <button onclick="wrongAnswer()">
+                🤖 Robot
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     HADIAH
+===================================================== -->
+
+<div class="page" id="gift">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Kotak Hadiah 🎁
+            </h2>
+
+            <p>
+                Pilih satu kotak
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="giftBox">
+
+        <div class="giftEmoji">
+            🎁
+        </div>
+
+        <h2>
+            Ada hadiah untuk adeekk
+        </h2>
+
+        <p>
+            Tapi cuma satu kotak yang berisi hadiah paling spesial.
+            Coba pilih.
+        </p>
+
+        <div class="giftButtons">
+
+            <button onclick="openGift(1)">
+                🎁
+            </button>
+
+            <button onclick="openGift(2)">
+                🎁
+            </button>
+
+            <button onclick="openGift(3)">
+                🎁
+            </button>
+
+        </div>
+
+        <div class="giftResult" id="giftResult">
+            Pilih salah satu 🎁
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RAMALAN
+===================================================== -->
+
+<div class="page" id="fortune">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Ramalan Cinta 🔮
+            </h2>
+
+            <p>
+                Pilih satu kartu
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card" onclick="openCard(this)">
+
+            <div class="cardInner">
+
+                <div class="cardFront">
+                    🔮
+                </div>
+
+                <div class="cardBack">
+                    hari iniii pastii dedee saltingg terusss. ❤️
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card" onclick="openCard(this)">
+
+            <div class="cardInner">
+
+                <div class="cardFront">
+                    ✨
+                </div>
+
+                <div class="cardBack">
+                    adaaa seseorangg yangg selaluu sayanngg samaa dedee. 🥰
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card" onclick="openCard(this)">
+
+            <div class="cardInner">
+
+                <div class="cardFront">
+                    🌙
+                </div>
+
+                <div class="cardBack">
+                    adeee pastiii ingatt teruss samaa abanggg. ❤️
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="card" onclick="openCard(this)">
+
+            <div class="cardInner">
+
+                <div class="cardFront">
+                    💫
+                </div>
+
+                <div class="cardBack">
+                    adeee adalahh orangg palingg cowoonyaa sayangg. 💕
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="fortuneInfo">
+        semogaaa senyumm teyuss yaa sayangg 😆❤️
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     PESAN / SURPRISE BARU
+===================================================== -->
+
+<div class="page" id="surprise">
+
+    <div class="header">
+
+        <button class="back" onclick="closePage()">
+            ←
+        </button>
+
+        <div>
+
+            <h2>
+                Pesan Rahasia ✨
+            </h2>
+
+            <p>
+                Pilih salah satu
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="surpriseBox">
+
+        <div class="surpriseIcon" id="surpriseIcon">
+            ✨
+        </div>
+
+        <h2>
+            Ada pesan buat kamu
+        </h2>
+
+        <p id="surpriseText">
+            Pilih satu simbol di bawah.
+            Jangan curang yaa 😆❤️
+        </p>
+
+
+        <div class="surpriseChoices">
+
+            <button onclick="secretChoice(1)">
+                🌙
+            </button>
+
+            <button onclick="secretChoice(2)">
+                ⭐
+            </button>
+
+            <button onclick="secretChoice(3)">
+                💗
+            </button>
+
+        </div>
+
+
+        <button
+            class="surpriseButton"
+            onclick="finalSurprise()">
+
+            ✨ BUKA PESAN TERAKHIR
+
+        </button>
+
+
+        <div
+            class="surpriseResult"
+            id="surpriseResult">
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     FINAL
+===================================================== -->
+
+<div class="final" id="final">
+
+    <div>
+
+        <div class="finalHeart">
+            ❤️
+        </div>
+
+        <h1>
+            Untuk Kamu
+        </h1>
+
+        <p>
+
+            Dari semua fitur di sini,
+            ada satu hal yang paling
+            aku syukuri.
+
+            <br><br>
+
+            Yaitu kamu. 🥰
+
+            <br><br>
+
+            Semoga kita selalu punya
+            banyak kenangan indah lagi.
+
+        </p>
+
+        <button onclick="closeFinal()">
+            ❤️ Kembali
+        </button>
+
+    </div>
+
+</div>
+
+
+<div class="toast" id="toast"></div>
+
+
+<script>
+
+/* =====================================================
+   PIN
+===================================================== */
+
+const CORRECT_PIN = "2408";
+
+let pinValue = "";
+
+function enterPin(number){
+
+    if(pinValue.length >= 4){
+        return;
+    }
+
+    pinValue += String(number);
+
+    updateDots();
+
+    if(pinValue.length === 4){
+        setTimeout(checkPin,150);
+    }
+}
+
+function deletePin(){
+
+    pinValue = pinValue.slice(0,-1);
+
+    updateDots();
+}
+
+function updateDots(){
+
+    document
+        .querySelectorAll(".dot")
+        .forEach((dot,index)=>{
+
+            dot.classList.toggle(
+                "on",
+                index < pinValue.length
+            );
+
+        });
+}
+
+function checkPin(){
+
+    if(pinValue === CORRECT_PIN){
+
+        const audio =
+            document.getElementById("lagu");
+
+        audio.volume = 0.7;
+
+        /*
+         * Musik dimulai setelah tombol PIN ditekan.
+         * Ini lebih kompatibel dengan browser HP.
+         */
+
+        audio.play()
+            .then(()=>{
+                updateMusicUI();
+            })
+            .catch(()=>{
+                showToast("🎵 Tekan tombol musik untuk memulai");
+            });
+
+        document
+            .getElementById("lock")
+            .classList.add("hide");
+
+        createHearts(25);
+
+    }else{
+
+        showToast("PIN salah 😆");
+
+        pinValue = "";
+
+        updateDots();
+
+    }
+}
+
+
+/* =====================================================
+   CLOCK
+===================================================== */
+
+function updateClock(){
+
+    const now = new Date();
+
+    const h =
+        String(now.getHours()).padStart(2,"0");
+
+    const m =
+        String(now.getMinutes()).padStart(2,"0");
+
+    document
+        .getElementById("clock")
+        .innerText =
+        h + ":" + m;
+}
+
+setInterval(updateClock,1000);
+
+updateClock();
+
+
+/* =====================================================
+   MUSIC
+===================================================== */
+
+const audio =
+    document.getElementById("lagu");
+
+function updateMusicUI(){
+
+    const circle =
+        document.getElementById("musicCircle");
+
+    const button =
+        document.getElementById("musicButton");
+
+    const big =
+        document.getElementById("bigPlay");
+
+    if(!audio.paused){
+
+        circle.classList.add("playing");
+
+        button.innerText = "⏸";
+
+        big.innerText = "⏸";
+
+    }else{
+
+        circle.classList.remove("playing");
+
+        button.innerText = "▶";
+
+        big.innerText = "▶";
+
+    }
+}
+
+function toggleMusic(){
+
+    if(audio.paused){
+
+        audio.play()
+            .then(()=>{
+                updateMusicUI();
+            })
+            .catch(()=>{
+                showToast("🎵 Musik belum bisa diputar");
+            });
+
+    }else{
+
+        audio.pause();
+
+        updateMusicUI();
+
+    }
+}
+
+audio.addEventListener(
+    "play",
+    updateMusicUI
+);
+
+audio.addEventListener(
+    "pause",
+    updateMusicUI
+);
+
+
+/* =====================================================
+   PAGE
+===================================================== */
+
+function openPage(id){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("show");
+        });
+
+    const page =
+        document.getElementById(id);
+
+    if(page){
+
+        page.classList.add("show");
+
+        page.scrollTop = 0;
+    }
+}
+
+function closePage(){
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page=>{
+            page.classList.remove("show");
+        });
+
+}
+
+
+/* =====================================================
+   QUIZ
+===================================================== */
+
+function wrongAnswer(){
+
+    showToast(
+        "😂 Jawabannya bukan itu!"
+    );
+}
+
+function rightAnswer(){
+
+    unlockPhoto(3);
+
+    showToast(
+        "❤️ Benar! Foto 3 terbuka!"
+    );
+
+    setTimeout(()=>{
+        openPage("gallery");
+    },600);
+}
+
+
+/* =====================================================
+   FOTO
+===================================================== */
+
+function unlockPhoto(number){
+
+    const photo =
+        document.getElementById(
+            "foto" + number
+        );
+
+    if(!photo){
+        return;
+    }
+
+    photo.classList.remove("locked");
+
+    const lock =
+        photo.querySelector(".photoLock");
+
+    if(lock){
+        lock.remove();
+    }
+}
+
+
+/* =====================================================
+   GAME
+===================================================== */
+
+let gameRunning = false;
+
+let gameScore = 0;
+
+let gameTime = 20;
+
+let gameTimer = null;
+
+let gameSpawner = null;
+
+function startGame(){
+
+    if(gameRunning){
+        return;
+    }
+
+    gameRunning = true;
+
+    gameScore = 0;
+
+    gameTime = 20;
+
+    document
+        .getElementById("score")
+        .innerText = "0";
+
+    document
+        .getElementById("time")
+        .innerText = "20";
+
+    document
+        .getElementById("startGame")
+        .style.display = "none";
+
+
+    gameTimer =
+        setInterval(()=>{
+
+            gameTime--;
+
+            document
+                .getElementById("time")
+                .innerText =
+                gameTime;
+
+            if(gameTime <= 0){
+
+                finishGame();
+
+            }
+
+        },1000);
+
+
+    gameSpawner =
+        setInterval(
+            spawnHeart,
+            450
+        );
+
+}
+
+function spawnHeart(){
+
+    if(!gameRunning){
+        return;
+    }
+
+    const area =
+        document.getElementById(
+            "gameArea"
+        );
+
+    const heart =
+        document.createElement("div");
+
+    heart.className =
+        "gameHeart";
+
+    heart.innerText =
+        Math.random() > .5
+            ? "❤️"
+            : "💗";
+
+    heart.style.left =
+        (5 + Math.random()*85) + "%";
+
+    heart.style.top =
+        (42 + Math.random()*48) + "%";
+
+
+    heart.onclick = function(){
+
+        if(!gameRunning){
+            return;
+        }
+
+        gameScore++;
+
+        document
+            .getElementById("score")
+            .innerText =
+            gameScore;
+
+        heart.remove();
+
+    };
+
+
+    area.appendChild(heart);
+
+
+    setTimeout(()=>{
+
+        if(heart.parentNode){
+            heart.remove();
+        }
+
+    },1300);
+
+}
+
+function finishGame(){
+
+    gameRunning = false;
+
+    clearInterval(gameTimer);
+
+    clearInterval(gameSpawner);
+
+    gameTimer = null;
+    gameSpawner = null;
+
+
+    document
+        .querySelectorAll(".gameHeart")
+        .forEach(heart=>{
+            heart.remove();
+        });
+
+
+    document
+        .getElementById("startGame")
+        .style.display =
+        "flex";
+
+
+    if(gameScore >= 10){
+
+        unlockPhoto(2);
+
+        showToast(
+            "🎉 Foto 2 terbuka!"
+        );
+
+    }else{
+
+        showToast(
+            "Tangkap minimal 10 hati ❤️"
+        );
+
+    }
+
+}
+
+
+/* =====================================================
+   HADIAH
+===================================================== */
+
+function openGift(number){
+
+    const result =
+        document.getElementById(
+            "giftResult"
+        );
+
+    if(number === 2){
+
+        result.innerHTML =
+            "🎉 Kamu menemukan hadiah yang benar!" +
+            "<br><br>" +
+            "❤️ Hadiahnya adalah senyumku untuk kamu.";
+
+        unlockPhoto(4);
+
+        createHearts(20);
+
+    }else{
+
+        result.innerHTML =
+            "😂 Bukan kotak ini..." +
+            "<br>" +
+            "Coba lagi!";
+
+    }
+
+}
+
+
+/* =====================================================
+   RAMALAN
+===================================================== */
+
+function openCard(card){
+
+    if(
+        card.classList.contains("open")
+    ){
+        return;
+    }
+
+    card.classList.add("open");
+
+    createHearts(8);
+
+    showToast(
+        "🔮 Ramalan terbuka!"
+    );
+
+}
+
+
+/* =====================================================
+   PESAN RAHASIA
+===================================================== */
+
+function secretChoice(number){
+
+    const text =
+        document.getElementById(
+            "surpriseText"
+        );
+
+    const icon =
+        document.getElementById(
+            "surpriseIcon"
+        );
+
+    const result =
+        document.getElementById(
+            "surpriseResult"
+        );
+
+
+    if(number === 1){
+
+        icon.innerText = "🌙";
+
+        text.innerHTML =
+            "Kamu pilih bulan 🌙";
+
+        result.innerHTML =
+            "Malam boleh gelap, tapi semoga senyum kamu selalu terang. ❤️";
+
+    }
+
+    if(number === 2){
+
+        icon.innerText = "⭐";
+
+        text.innerHTML =
+            "Kamu pilih bintang ⭐";
+
+        result.innerHTML =
+            "Kalau ada banyak bintang, tetap ada satu yang paling aku cari. Kamu. 🥰";
+
+    }
+
+    if(number === 3){
+
+        icon.innerText = "💗";
+
+        text.innerHTML =
+            "Kamu pilih hati 💗";
+
+        result.innerHTML =
+            "Nahh ini pilihan yang paling bahaya... karena isinya kamu semua. 😆❤️";
+
+    }
+
+    createHearts(10);
+
+}
+
+
+/* =====================================================
+   FINAL SURPRISE
+===================================================== */
+
+function finalSurprise(){
+
+    unlockPhoto(5);
+
+    createHearts(40);
+
+    setTimeout(()=>{
+
+        document
+            .getElementById("final")
+            .classList.add("show");
+
+    },500);
+
+}
+
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+let toastTimer = null;
+
+function showToast(message){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    clearTimeout(toastTimer);
+
+    toastTimer =
+        setTimeout(()=>{
+
+            toast.classList.remove("show");
+
+        },2300);
+
+}
+
+
+/* =====================================================
+   HEART ANIMATION
+===================================================== */
+
+function createHearts(total){
+
+    for(
+        let i=0;
+        i<total;
+        i++
+    ){
+
+        setTimeout(
+            createHeart,
+            i*70
+        );
+
+    }
+
+}
+
+function createHeart(){
+
+    const heart =
+        document.createElement("div");
+
+    heart.className =
+        "floatHeart";
+
+    heart.innerText =
+        Math.random() > .5
+            ? "❤️"
+            : "💕";
+
+    heart.style.left =
+        Math.random()*95 + "%";
+
+    heart.style.fontSize =
+        (15 + Math.random()*22) + "px";
+
+
+    document
+        .querySelector(".phone")
+        .appendChild(heart);
+
+
+    setTimeout(()=>{
+
+        if(heart.parentNode){
+            heart.remove();
+        }
+
+    },3000);
+
+}
+
+
+/* =====================================================
+   FINAL
+===================================================== */
+
+function closeFinal(){
+
+    document
+        .getElementById("final")
+        .classList.remove("show");
+
+}
+
+</script>
+
+</div>
+
+</body>
+</html>
